@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Currículum Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mi Currículum Web</h1>
+
+        <section id="sobre-mi">
+            <h2>Sobre Mí</h2>
+            <p>Soy un profesional apasionado y dedicado con [Número] años de experiencia en [Tu Área Principal]. Busco aplicar mis habilidades en [Habilidades Clave] para contribuir al éxito de proyectos innovadores.</p>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+            <ul>
+                <li><strong>Desarrollo Web:</strong> HTML5, CSS3, JavaScript (ES6+), React, Node.js</li>
+                <li><strong>Bases de Datos:</strong> SQL, PostgreSQL, MongoDB</li>
+                <li><strong>Herramientas:</strong> Git, Docker, Webpack</li>
+                <li><strong>Idiomas:</strong> Español (Nativo), Inglés (Avanzado)</li>
+                <li><strong>Otras:</strong> [Menciona otras habilidades relevantes, ej. Diseño UI/UX, Gestión de Proyectos]</li>
+            </ul>
+        </section>
+
+        <section id="experiencia">
+            <h2>Experiencia Profesional</h2>
+            <div class="job">
+                <h3>[Puesto de Trabajo] en [Nombre de la Empresa]</h3>
+                <p><em>[Fecha de Inicio] - [Fecha de Fin]</em></p>
+                <ul>
+                    <li>[Logro o Responsabilidad 1]</li>
+                    <li>[Logro o Responsabilidad 2]</li>
+                    <li>[Logro o Responsabilidad 3]</li>
+                </ul>
+            </div>
+            <div class="job">
+                <h3>[Puesto de Trabajo Anterior] en [Nombre de la Empresa Anterior]</h3>
+                <p><em>[Fecha de Inicio] - [Fecha de Fin]</em></p>
+                <ul>
+                    <li>[Logro o Responsabilidad 1]</li>
+                    <li>[Logro o Responsabilidad 2]</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="educacion">
+            <h2>Educación</h2>
+            <div class="education-item">
+                <h3>[Título Obtenido] en [Nombre de la Institución]</h3>
+                <p><em>[Año de Graduación]</em></p>
+            </div>
+            <div class="education-item">
+                <h3>[Otro Título o Certificación] en [Nombre de la Institución]</h3>
+                <p><em>[Año de Graduación/Obtención]</em></p>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p>¡Me encantaría saber de ti! Puedes contactarme a través de:</p>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" required></textarea>
+                </div>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+            <div id="form-message" class="message"></div>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevenir el envío tradicional del formulario
+
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const mensaje = document.getElementById('mensaje').value;
+            const formMessage = document.getElementById('form-message');
+
+            // Aquí puedes implementar la lógica para enviar el email
+            // Por ejemplo, usando una API de backend o un servicio de terceros.
+            // Por ahora, solo mostraremos un mensaje de éxito o error simulado.
+
+            // Simulación de envío exitoso
+            setTimeout(() => {
+                formMessage.innerHTML = `¡Gracias, ${nombre}! Tu mensaje ha sido enviado con éxito.`;
+                formMessage.className = 'message success'; // Añadir clase de éxito
+                document.getElementById('contact-form').reset(); // Limpiar el formulario
+            }, 1500);
+
+            // Si quisieras simular un error, podrías hacer algo como:
+            // setTimeout(() => {
+            //     formMessage.innerHTML = 'Hubo un error al enviar tu mensaje. Por favor, intenta de nuevo.';
+            //     formMessage.className = 'message error'; // Añadir clase de error
+            // }, 1500);
+        });
+    </script>
+</body>
+</html>
